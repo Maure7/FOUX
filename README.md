@@ -154,6 +154,15 @@ npm run dev
 - A assinatura digital depende de certificado configurado por quem distribui.
 - Os testes não usam os projetos pessoais do usuário.
 
+## English
+
+**FOUX** is a visual HTML/CSS editor for students (my capstone project at IFSul). Import a page, click an element, tweak colors, typography, spacing, layout and `:hover` states in a visual panel, and export the generated CSS. It runs the page in a sandboxed iframe (no scripts) and saves locally.
+
+- Guided tour, **Challenges mode** with timer and records, profile stats
+- Four themes, including a Liquid Glass debug theme; keyboard navigation and reduced motion and transparency support
+- Portuguese and Spanish UI and manuals
+- **Stack:** React 19, Vite 8, Electron 44, electron-builder (Windows installer), ESLint and `node:test`, plus Chromium UI tests through CDP
+
 ## Autor
 
 Maure7 · [github.com/Maure7/FOUX](https://github.com/Maure7/FOUX)
