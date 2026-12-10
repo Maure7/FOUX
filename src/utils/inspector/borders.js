@@ -12,10 +12,16 @@ export function borderSide(cs) {
     ?? 'Top';
 }
 
+// Estilos 3D (padrão de input/textarea/button) dividem a cor em claro/escuro na diagonal.
+const SHADED_STYLES = new Set(['inset', 'outset', 'groove', 'ridge']);
+
 // Com estilo none/hidden a espessura computada é 0 e a cor não aparece.
 export function revealBorderStyle(element) {
   const cs = computed(element);
-  if (!SIDES.some((side) => isVisible(cs[`border${side}Style`]))) element.style.setProperty('border-style', 'solid', 'important');
+  const styles = SIDES.map((side) => cs[`border${side}Style`]);
+  if (!styles.some(isVisible) || styles.some((style) => SHADED_STYLES.has(style))) {
+    element.style.setProperty('border-style', 'solid', 'important');
+  }
 }
 
 // Resets como `border: 0` deixam a borda sólida ainda invisível.
